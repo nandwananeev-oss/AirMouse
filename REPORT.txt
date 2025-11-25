@@ -1,0 +1,135 @@
+========================================================================
+PROJECT REPORT: AIR MOUSE USING COMPUTER VISION
+========================================================================
+
+STUDENT NAME       : NEEV RAJESHKUMAR NANDWANA
+REGISTRATION NUMBER: 25BCY10020
+COURSE             : B.TECH CSE (CYBERSECURITY AND DIGITAL FORENSIC)
+SUBJECT            : INTRODUCTION TO PROBLEM SOLVING AND PROGRAMMING
+DATE               : 23-11-2025
+========================================================================
+1. IDENTIFICATION OF REAL-WORLD PROBLEM
+========================================================================
+A. THE PROBLEM
+Traditional computer input devices (mice, trackpads, and keyboards) impose 
+physical constraints. They require flat surfaces and physical contact. 
+This creates issues regarding:
+   - Hygiene: Touch interfaces in public spaces are vectors for pathogens.
+   - Accessibility: Users with motor disabilities or RSI (Repetitive 
+     Strain Injury) may find grasping a physical mouse difficult.
+   - Convenience: In dynamic presentations or media setups, being tethered 
+     to a desk is limiting.
+
+B. THE SOLUTION
+The "Air Mouse" serves as a "Touchless Interface." It uses a standard 
+webcam to track hand gestures in mid-air, converting them into cursor 
+movements and click actions without requiring physical hardware or 
+wearable sensors.
+
+========================================================================
+2. OBJECTIVES AND EXPECTED OUTCOMES
+========================================================================
+OBJECTIVES:
+1. Develop a Python application to track hand landmarks in real-time.
+2. Map the user's index finger position to the computer screen cursor.
+3. Implement a gesture recognition algorithm (Pinch) to simulate clicks.
+4. Ensure the system runs on standard CPUs without heavy GPU requirements.
+
+EXPECTED OUTCOMES:
+- A working interface where the cursor smoothly follows the hand.
+- A "Click" action is triggered when the Index and Thumb tips touch.
+- Visual feedback showing the skeletal tracking of the hand.
+
+========================================================================
+3. CONCEPTS APPLIED
+========================================================================
+To design this solution, the following academic concepts were applied:
+
+A. COMPUTER VISION (CV): 
+   - Image acquisition, flipping frames (mirror effect), and Color Space 
+     Conversion (BGR to RGB).
+
+B. COORDINATE GEOMETRY & MAPPING: 
+   - Converting Camera Coordinates (Video Frame) to Screen Coordinates 
+     (Monitor Resolution).
+
+C. EUCLIDEAN DISTANCE: 
+   - Calculated to detect the "Pinch" gesture.
+   - Formula: Distance = sqrt((x2 - x1)^2 + (y2 - y1)^2)
+
+D. ALGORITHM EFFICIENCY (SMOOTHING): 
+   - Implemented a Low Pass Filter (Smoothing Factor) to reduce cursor 
+     jitter caused by sensitive detection.
+
+========================================================================
+4. TOOLS AND LIBRARIES
+========================================================================
+1. PYTHON: The core programming language.
+2. OPENCV (cv2): For video capture and image processing.
+3. MEDIAPIPE: A machine learning framework for high-fidelity hand tracking.
+4. PYAUTOGUI: For controlling the operating system's mouse and click events.
+5. NUMPY: For handling mathematical operations (arrays and distances).
+
+========================================================================
+5. STRUCTURED DEVELOPMENT PROCESS
+========================================================================
+
+A. REQUIREMENT ANALYSIS
+   - Input: Webcam video stream (min 20 FPS).
+   - Processing: Hand Landmark Model (MediaPipe).
+   - Output: OS Mouse Events.
+
+B. TOP-DOWN DESIGN / MODULARIZATION
+   The code works in a modular loop:
+   1. Initialization (Load Models, Get Screen Size).
+   2. Capture (Read Frame).
+   3. Detection (Find Hand Landmarks).
+   4. Logic (Convert Coordinates, Check Click).
+   5. Action (Move Mouse, Click).
+
+C. ALGORITHM STEPS (PSEUDOCODE)
+   1. START.
+   2. Initialize Camera and Hand Detector.
+   3. Get Screen Resolution (Width, Height).
+   4. WHILE True (Loop):
+      a. Read Image from Webcam.
+      b. Flip Image (Mirror View).
+      c. Detect Hand Landmarks.
+      d. IF Hand Detected:
+         i.   Get Position of Index Finger (ID:8) and Thumb (ID:4).
+         ii.  Convert Camera (x,y) to Screen (x,y).
+         iii. Apply Smoothing to reduce jitter.
+         iv.  Move Mouse Cursor.
+         v.   Calculate Distance between Index and Thumb.
+         vi.  IF Distance < Threshold THEN Click.
+      e. Display Image.
+      f. IF 'q' pressed THEN Break.
+   5. Release Camera and STOP.
+
+========================================================================
+6. IMPLEMENTATION HIGHLIGHTS & REFINEMENT
+========================================================================
+During the implementation, several refinements were made to improve user 
+experience:
+
+1. THE MIRROR EFFECT: 
+   Initially, moving the hand right moved the cursor left. We added 
+   'cv2.flip(image, 1)' to make the movement intuitive.
+
+2. CURSOR STABILITY: 
+   Raw hand detection is jittery. We added a 'Smoothing Factor' (set to 2) 
+   to average the movement between the previous and current position.
+
+3. CLICK SENSITIVITY: 
+   The click threshold was tuned to 0.05. 
+   - Higher value = Accidental clicks.
+   - Lower value = Hard to click.
+
+========================================================================
+7. CONCLUSION
+========================================================================
+The project successfully demonstrates a low-cost, accessible solution for 
+computer control. By combining Computer Vision with standard coordinate 
+geometry, we created a functional virtual mouse that solves the limitations 
+of physical hardware. The system is robust, responding accurately to 
+gestures in real-time.
